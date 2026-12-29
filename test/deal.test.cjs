@@ -1,0 +1,77 @@
+const { scenario } = require("./harness.cjs");
+
+scenario("deal actions", () => {
+{
+let rendered, message, destination;
+function setup(){
+ start(42);s.cash=1e6;
+ for(let code of Object.keys(bases))for(let k=0;k<7;k++)buildHub(code);
+ s.tech=[1,4];
+ const id=s.firms.findIndex((f,i)=>f.status==="actief"&&!acquisitionIssue(i));
+ assert(id>=0);
+ page="analysis";marketTab=1;focusAir=id;pendingDeal=null;reviewedDeal=null;
+ render=()=>{rendered=competitionPanel()};
+ openPage=k=>{destination=k;page=k;pendingDeal=null};
+ toast=m=>message=m;
+ return id;
+}
+let id=setup(),bid=offerFor(id),cash=s.cash,routes=s.routes.length,oldRoutes=s.routes.slice();
+assert(bid.acquired.length>0);
+assert(competitionPanel().includes("Overnemen"));
+confirmDeal(id);
+assert(rendered.includes("Bevestig overname"));
+assert(rendered.includes("Kas na overname"));
+assert(rendered.includes(money(bid.cost)));
+assert.equal(s.cash,cash);
+pendingDeal=null;render();
+executeDeal(id);assert.equal(s.cash,cash);
+assert.equal(s.routes.length,routes);
+confirmDeal(id);
+executeDeal(id);
+assert.equal(s.routes.length,routes+bid.acquired.length);
+assert.equal(s.cash,cash-bid.cost);
+assert.equal(s.firms[id].status,"overgenomen door Jetstream");
+assert.equal(assets(id).length,0);
+assert.equal(s.lastDeal,s.week);
+assert.equal(destination,"routes");
+assert(message.includes("overgenomen"));
+assert.deepEqual(s.routes.slice(0,routes),oldRoutes);
+assert.equal(s.deals.length,1);
+executeDeal(id);assert.equal(s.cash,cash-bid.cost);
+assert(Number.isFinite(report().profit));
+assert(!buyAirline(id));
+let other=s.firms.findIndex(f=>f.status==="actief");
+assert(offerFor(other).issue.includes("Integratie"));
+id=setup();
+s.team[0].external=false;
+confirmDeal(id);
+assert(rendered.includes("open vacatures"));
+executeDeal(id);
+assert.equal(destination,"team");
+assert(staffing().gap>0);
+assert.equal(teamView.filter,"gap");
+id=setup();cash=s.cash;routes=s.routes.length;
+confirmDeal(id);s.cash=0;
+executeDeal(id);
+assert.equal(s.routes.length,routes);
+assert.equal(s.firms[id].status,"actief");
+assert(message.includes("Onvoldoende kasgeld"));
+assert(!pendingDeal);
+id=setup();
+confirmDeal(id);s.firms[id].profit=100;
+executeDeal(id);
+assert(message.includes("Overnameprijs gewijzigd"));
+assert.equal(s.firms[id].status,"actief");
+id=setup();
+confirmDeal(id);focusAir=PLAYER;rendered=analysis();executeDeal(id);
+assert(!pendingDeal);
+assert.equal(s.firms[id].status,"actief");
+id=setup();
+confirmDeal(id);
+s.firms.forEach((f,i)=>{if(i!==id&&i>7)f.status="failliet"});
+executeDeal(id);
+assert(message.includes("Mededinging"));
+assert.equal(s.firms[id].status,"actief");
+console.log("Acquisition confirmation, cancellation, route and cash transfer, competitor retirement, staffing, price changes, affordability and competition rules passed");
+}
+});

@@ -1,0 +1,52 @@
+/* Vloot en personeelsplanning */
+.manageMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.manageMetric{background:#ffffff07;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.manageMetric>span{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.manageMetric strong{display:block;font-size:clamp(18px,2.1vw,25px);margin:7px 0;overflow-wrap:anywhere}
+.manageMetric small{font-size:13px;line-height:1.35;margin:0}
+.manageTools{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.manageTools input[type=search]{flex:1;min-width:220px}
+.manageTools .row{gap:8px}
+.manageHint{font-size:14px;line-height:1.5;margin:12px 0}
+.manageAlert{background:#ed586614;border:1px solid #ed586655;padding:12px;border-radius:9px;margin:12px 0;font-weight:600}
+.manageTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;touch-action:pan-x pan-y;scrollbar-color:#58677e transparent}
+.manageTable{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+.fleetTable{min-width:830px}
+.teamTable{min-width:760px}
+.manageTable th{font-weight:600;background:#ffffff09;color:var(--muted);font-size:13px;vertical-align:bottom;padding:4px 8px;white-space:normal}
+.manageTable th button{font-size:13px;line-height:1.25;text-align:right;justify-content:flex-end;width:100%;padding:8px 0;color:inherit}
+.manageTable th button.good{color:var(--accent)}
+.manageTable th:first-child button{justify-content:flex-start;text-align:left}
+.manageTable td{padding:10px 8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.manageTable th:first-child,.manageTable td:first-child{text-align:left}
+.manageTable td:first-child{white-space:normal;min-width:145px}
+.manageTable small{font-size:13px;margin:4px 0 0;line-height:1.3}
+.manageTable td:last-child>button{margin-left:auto;font-size:13px}
+.manageTable tr.manageSelected{background:#cafa5410}
+.manageTable tbody tr:not(.manageDetail):hover{background:#ffffff08}
+.manageBar{height:4px;background:#ffffff1a;border-radius:3px;margin:5px 0 0 auto;width:70px;overflow:hidden}
+.manageBar i{height:100%;background:currentColor;display:block}
+.manageTable .manageDetail td{white-space:normal;padding:0;background:#091628;text-align:left}
+.manageDetailContent{padding:16px}
+.manageDetailContent h3{margin:0 0 10px}
+.manageFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px 20px;margin:10px 0}
+.manageFacts .row{gap:10px;align-items:flex-start}
+.manageFacts b{text-align:right}
+.manageTable .manageEmpty{padding:24px;color:var(--muted);text-align:left}
+.staffCoverage{display:flex;height:8px;border-radius:5px;background:#ffffff16;overflow:hidden;margin-top:12px}
+.staffCoverage i:nth-child(1){background:var(--accent)}
+.staffCoverage i:nth-child(2){background:#6ca4e5}
+.staffCoverage i:nth-child(3){background:#f36f78}
+.staffHire{padding:10px 0 20px}
+.staffHire input,.staffCohort input{width:90px}
+.staffCohort .row{gap:10px}
+#panel.networkPanel:has(.manageTable){width:min(1200px,96vw);touch-action:pan-y}
+@media(max-width:680px){
+ .manageMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .manageMetric{padding:10px}
+ .manageTools input[type=search]{min-width:100%}
+ .manageTools select{max-width:100%;flex:1}
+ .manageTools button{font-size:13px}
+ .manageTable .manageDetailContent{max-width:calc(96vw - 48px)}
+ .manageFacts{grid-template-columns:1fr}
+}

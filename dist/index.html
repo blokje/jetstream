@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Jetstream • Airline Manager</title>
+    <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/network.css" />
+  <link rel="stylesheet" href="styles/management.css" />
+  <body>
+    <canvas id="view"></canvas>
+    <header id="top"></header>
+    <nav id="nav"></nav>
+    <div id="board" class="glass"></div>
+    <div id="bottom"></div>
+    <div id="tools" class="glass"></div>
+    <div id="shade" hidden onclick="if(event.target===this)closePanel()">
+      <section id="panel" class="glass"></section>
+    </div>
+    <div id="toast"></div>
+    <script src="three.min.js"></script>
+    <script src="world.js"></script>
+    <script src="sim/catalog.js"></script>
+    <script src="sim/airports.js"></script>
+    <script src="sim/state.js"></script>
+    <script src="sim/routes.js"></script>
+    <script src="sim/cargo.js"></script>
+    <script src="sim/intelligence.js"></script>
+    <script src="sim/economy.js"></script>
+    <script src="sim/staff.js"></script>
+    <script src="sim/hubs.js"></script>
+    <script src="sim/acquisitions.js"></script>
+    <script src="sim/campaign.js"></script>
+    <script src="ui/components.js"></script>
+    <script src="ui/shell.js"></script>
+    <script src="ui/hubs.js"></script>
+    <script src="ui/routes.js"></script>
+    <script src="ui/fleet.js"></script>
+    <script src="ui/team.js"></script>
+    <script src="ui/cargo.js"></script>
+    <script src="ui/market.js"></script>
+    <script src="ui/company.js"></script>
+    <script src="ui/storage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

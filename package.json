@@ -1,0 +1,14 @@
+{
+  "name": "jetstream-airline-manager",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Browser-based airline management simulation",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "check": "node scripts/check.cjs",
+    "test": "node --test test/*.test.cjs",
+    "test:balance": "node --test test/balance.slow.cjs",
+    "test:all": "npm test && npm run test:balance"
+  },
+  "engines": { "node": ">=20" }
+}
