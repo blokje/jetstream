@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0
+- In-game confirmation for starting a new world, with cancellation and an export option.
+
 ## 0.8.0
 - Split the simulation and UI into focused domain scripts; separate bootstrap and CSS concerns.
 - Central maintenance path for existing-save initialization; no changes to the save format or game balance.

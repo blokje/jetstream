@@ -78,9 +78,28 @@ async function restore(file) {
   }
 }
 function restart() {
-  if (confirm("Nieuwe wereld starten? Dit vervangt je huidige spel.")) {
-    start();
-    speed = 0;
-    closePanel();
-  }
+  if (page !== "settings") return;
+  const output = $("transfer");
+  output.hidden = false;
+  output.innerHTML = `<div id="restartConfirmation" role="group" aria-labelledby="restartTitle">
+ <h3 id="restartTitle">Nieuwe wereld starten?</h3>
+ <p class="neg">Je huidige spelstand wordt vervangen. Je begint opnieuw in jaar 1, week 1.</p>
+ <p>Exporteer eerst je spelstand als je later verder wilt spelen.</p>
+ <div class="row wrap">${btn("Nieuwe wereld starten", "executeRestart()", "primary")}${btn("Annuleren", "cancelRestart()", "soft")}${btn("Eerst exporteren", "backup()", "soft")}</div>
+ </div>`;
+  output.scrollIntoView({block:"nearest"});
+}
+function cancelRestart() {
+  if (page !== "settings" || !$("restartConfirmation")) return;
+  const output = $("transfer");
+  output.innerHTML = "";
+  output.hidden = true;
+}
+function executeRestart() {
+  if (page !== "settings" || !$("restartConfirmation")) return;
+  cancelRestart();
+  speed = 0;
+  start();
+  closePanel();
+  toast("Nieuwe wereld gestart.");
 }
